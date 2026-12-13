@@ -4,6 +4,33 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4efe4" />
+    <script id="lectio-theme-boot">
+      (function () {
+        var key = 'lectio-theme'
+        var colors = { light: '#f4efe4', dark: '#1c1814' }
+        try {
+          var stored = null
+          try {
+            stored = localStorage.getItem(key)
+          } catch (err) {
+            stored = null
+          }
+          var preference = stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'system'
+          var systemDark = false
+          if (window.matchMedia) systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          var theme = preference === 'dark' || (preference !== 'light' && systemDark) ? 'dark' : 'light'
+          var root = document.documentElement
+          root.classList.toggle('dark', theme === 'dark')
+          root.style.colorScheme = theme
+          var scheme = document.querySelector('meta[name="color-scheme"]')
+          if (scheme) scheme.setAttribute('content', theme)
+          var themeColor = document.querySelector('meta[name="theme-color"]')
+          if (themeColor) themeColor.setAttribute('content', colors[theme])
+        } catch (err) {}
+      })()
+    </script>
     <meta name="application-name" content="LECTIO" />
     <meta
       name="description"
@@ -16,8 +43,8 @@
     />
     <meta property="og:type" content="website" />
     <title>Cyrus II — LECTIO</title>
-    <script type="module" crossorigin src="/assets/index-DEqbwzTd.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-D6okJg99.css">
+    <script type="module" crossorigin src="/assets/index-DSsIfo9X.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-FxA-YhIi.css">
   </head>
   <body>
     <div id="root"></div>
