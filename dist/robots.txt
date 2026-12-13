@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lectio-i0zg.onrender.com/sitemap.xml
